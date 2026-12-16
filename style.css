@@ -83,6 +83,7 @@ html {
     display: none;
     position: absolute;
     min-width: 160px;
+    z-index: 10;
 }
 
 #dropdown-content button {

@@ -120,7 +120,9 @@ class GameState {
 
                                     if (islands.grid[dst.y][dst.x].has_portal && entities[y * LEVEL_SIZE.x + x] != null) {
                                         entities[y * LEVEL_SIZE.x + x] = Array.from(entities[y * LEVEL_SIZE.x + x], Number);
-                                        for (const type of [EntityType.SHEEP, EntityType.WOLF_HUNGRY, EntityType.PIG, EntityType.FIRE_STATUE]) entities[y * LEVEL_SIZE.x + x][type] = parseInt(arrive_dst_result.no_space[type]);
+                                        for (const type of [EntityType.SHEEP, EntityType.WOLF_HUNGRY, EntityType.PIG, EntityType.FIRE_STATUE]) {
+                                            entities[y * LEVEL_SIZE.x + x][type] = parseInt(arrive_dst_result.no_space[type]);
+                                        }
                                         entities[y * LEVEL_SIZE.x + x] = entities[y * LEVEL_SIZE.x + x].join("");
                                     } else death_count += parseInt(arrive_dst_result.no_space[EntityType.SHEEP]) + parseInt(arrive_dst_result.no_space[EntityType.WOLF_HUNGRY]) + parseInt(arrive_dst_result.no_space[EntityType.PIG]) + parseInt(arrive_dst_result.no_space[EntityType.FIRE_STATUE]);
                                 } else death_count += parseInt(leave_src_result.leave[EntityType.SHEEP]) + parseInt(leave_src_result.leave[EntityType.WOLF_HUNGRY]) + parseInt(leave_src_result.leave[EntityType.PIG]) + parseInt(leave_src_result.leave[EntityType.FIRE_STATUE]);
@@ -218,7 +220,7 @@ class GameState {
     }
 
     static isImpossibleToSolve(state, islands) {
-        if (state.request.map(request => parseInt(request.split(":")[0])).some(value => [RequestType.SHEEP, RequestType.WOLF, RequestType.PIG].includes(value))) {
+        if (state.request.map(request => parseInt(request.split(":")[0])).some(value => [RequestType.SHEEP, RequestType.WOLF, RequestType.PIG, RequestType.FIRE_STATUE].includes(value))) {
             const entities_on_islands = state.entities.map(entities => entities ? Array.from(entities, Number) : [0, 0, 0, 0, 0, 0]).reduce((acc, a) => { return acc.map((value, index) => a[index] + value); }, [0, 0, 0, 0, 0, 0]);
             entities_on_islands[EntityType.SHEEP] += entities_on_islands[EntityType.SHEEP_HALF] / 2;
 
@@ -229,25 +231,33 @@ class GameState {
                     case RequestType.SHEEP:
                         {
                             entities_on_islands[EntityType.SHEEP] -= request_count;
-                            if (entities_on_islands[EntityType.SHEEP] < 0) return true;
+                            if (entities_on_islands[EntityType.SHEEP] < 0) {
+                                return true;
+                            }
                             break;
                         }
                     case RequestType.WOLF:
                         {
                             entities_on_islands[EntityType.WOLF_HUNGRY] -= request_count;
-                            if (entities_on_islands[EntityType.WOLF_HUNGRY] < 0) return true;
+                            if (entities_on_islands[EntityType.WOLF_HUNGRY] < 0) {
+                                return true;
+                            }
                             break;
                         }
                     case RequestType.PIG:
                         {
                             entities_on_islands[EntityType.PIG] -= request_count;
-                            if (entities_on_islands[EntityType.PIG] < 0) return true;
+                            if (entities_on_islands[EntityType.PIG] < 0) {
+                                return true;
+                            }
                             break;
                         }
                     case RequestType.FIRE_STATUE:
                         {
                             entities_on_islands[EntityType.FIRE_STATUE] -= request_count;
-                            if (entities_on_islands[EntityType.FIRE_STATUE] < 0) return true;
+                            if (entities_on_islands[EntityType.FIRE_STATUE] < 0) {
+                                return true;
+                            }
                             break;
                         }
                 }
@@ -257,7 +267,9 @@ class GameState {
         if (!state.request.map(request => request.split(":")[0]).every(value => value == RequestType.SOUL)) {
             for (const direction of ["LEFT", "RIGHT", "UP", "DOWN"]) {
                 const pos = { x: islands.types[IslandType.DELIVERY_ISLAND].pos.x + Direction[direction].x, y: islands.types[IslandType.DELIVERY_ISLAND].pos.y + Direction[direction].y };
-                if (pos.x >= 0 && pos.y >= 0 && pos.x < LEVEL_SIZE.x && pos.y < LEVEL_SIZE.y && islands.grid[pos.y][pos.x] != null && state.entities[pos.y * LEVEL_SIZE.x + pos.x] != null) return false;
+                if (pos.x >= 0 && pos.y >= 0 && pos.x < LEVEL_SIZE.x && pos.y < LEVEL_SIZE.y && islands.grid[pos.y][pos.x] != null && state.entities[pos.y * LEVEL_SIZE.x + pos.x] != null) {
+                    return false;
+                }
             }
 
             return true;

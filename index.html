@@ -24,6 +24,7 @@
             if (event.code == "Space") event.preventDefault();
         });
     </script>
+</head>
 
 <body style="max-width: 1400px;">
     <h1 style="font-size:60px">Divide by Sheep puzzle solver</h1>
@@ -38,7 +39,7 @@
     </p>
 
     <p>
-        To use the solver, hover the mouse over the button labeled "Word Selector". Choose a word, then select a map from the pool of 30 levels. After a brief calculation, the solution is displayed. A black arrow between two islands indicates the move that needs to be made. If an arrow is not present (this can occur only if you imported a custom level), it means no solution exists. By pressing the space button, you can step through the solution one move at a time.
+        To use the solver, hover the mouse over the button labeled "World Selector". Choose a world, then select a map from the pool of 30 levels. After a brief calculation, the solution is displayed. A black arrow between two islands indicates the move that needs to be made. If an arrow is not present (this can occur only if you imported a custom level), it means no solution exists. By pressing the space button, you can step through the solution one move at a time.
     </p>
 
     <div style="width: 1000px; height: 500px; position: relative; overflow: hidden;">
@@ -59,7 +60,7 @@
     </div>
     <div style="margin-bottom: 40px" id="level-select-button-container"></div>
     <div>
-        <h1 id="world-level-description">Green World - Level 01<h1>
+        <h1 id="world-level-description">Green World - Level 01</h1>
     </div>
     <div id="canvas-container"></div>
 </body>

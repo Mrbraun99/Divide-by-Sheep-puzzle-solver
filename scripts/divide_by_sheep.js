@@ -7,18 +7,28 @@ class DivideBySheep {
 
         while (true) {
             const state = (function () {
-                if (states.request_count_1.length > 0) return states.request_count_1.shift();
-                if (states.request_count_2.length > 0) return states.request_count_2.shift();
-                if (states.request_count_3.length > 0) return states.request_count_3.shift();
+                if (states.request_count_1.length > 0) {
+                    return states.request_count_1.shift();
+                }
+                if (states.request_count_2.length > 0) {
+                    return states.request_count_2.shift();
+                }
+                if (states.request_count_3.length > 0) {
+                    return states.request_count_3.shift();
+                }
             })();
 
-            if (state == null) return new Solution(data);
+            if (state == null) {
+                return new Solution(data);
+            }
 
             for (const next_state of GameState.move(state, data.islands)) {
                 if (next_state.request.length == 0) {
                     return (function (state) {
                         while (true) {
-                            if (state.parent == null) return new Solution(data);
+                            if (state.parent == null) {
+                                return new Solution(data);
+                            }
                             state.parent.next = state;
                             state = state.parent;
                         }

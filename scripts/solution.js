@@ -85,7 +85,7 @@ class Solution {
                                         if (IslandLayout[island.block_count][y][x] == 1) {
                                             imageMode(CORNER);
                                             image(block_image_map[island.type], x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
-                                            if (island.type == IslandType.FLAME_BLOCK_ISLAND && this.state.entities[this.islands.types[IslandType.SWITCH_BLOCK_ISLAND].pos.y * LEVEL_SIZE.x + this.islands.types[IslandType.SWITCH_BLOCK_ISLAND].pos.x] == "000000") image(images["FLAME"], x * TILE_SIZE, (y - 0.15) * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+                                            if (island.type == IslandType.FLAME_BLOCK_ISLAND && this.islands.types[IslandType.SWITCH_BLOCK_ISLAND] != null && this.state.entities[this.islands.types[IslandType.SWITCH_BLOCK_ISLAND].pos.y * LEVEL_SIZE.x + this.islands.types[IslandType.SWITCH_BLOCK_ISLAND].pos.x] == "000000") image(images["FLAME"], x * TILE_SIZE, (y - 0.15) * TILE_SIZE, TILE_SIZE, TILE_SIZE);
                                             continue;
                                         }
                                     }

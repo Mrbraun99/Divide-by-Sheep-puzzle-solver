@@ -4,7 +4,7 @@ class Island {
         this.type = data.type;
         this.block_count = [IslandType.DELIVERY_ISLAND, IslandType.BOUNCE_BLOCK_ISLAND].includes(data.type) ? 9 : data.block_count;
         this.has_border = [IslandType.DELIVERY_ISLAND, IslandType.BOUNCE_BLOCK_ISLAND].includes(data.type) ? false : data.has_border;
-        this.has_portal = [IslandType.DELIVERY_ISLAND, IslandType.BOUNCE_BLOCK_ISLAND].includes(data.type) ? false : data.has_portal;;
+        this.has_portal = [IslandType.DELIVERY_ISLAND, IslandType.BOUNCE_BLOCK_ISLAND].includes(data.type) ? false : data.has_portal;
         this.walls = data.walls;
         this.arrows = (this.type == IslandType.BOUNCE_BLOCK_ISLAND) ? data.arrows : [];
     }
@@ -54,7 +54,7 @@ class Island {
 
         if (entities_on_island[EntityType.FIRE_STATUE] > 0) {
             death_count += entities[EntityType.SHEEP] + entities[EntityType.WOLF_HUNGRY] + entities[EntityType.WOLF_FULL] + entities[EntityType.PIG];
-            return { "death_count": death_count, "no_space": "000000", "remaining": "00000" + entities_on_island[EntityType.FIRE_STATUE] };
+            return { "death_count": death_count, "no_space": "000000", "remaining": "00000" + min(9, entities_on_island[EntityType.FIRE_STATUE] + entities[EntityType.FIRE_STATUE]) };
         }
 
         if (entities[EntityType.FIRE_STATUE] > 0) {

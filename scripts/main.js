@@ -176,10 +176,11 @@ function setup() {
 
     canvas.drop((file) => {
         document.getElementById("world-level-description").textContent = "Custom level";
-        DivideBySheep.solve(Level.load(file.data)).display();
+        const data = typeof file.data === "string" ? JSON.parse(file.data) : file.data;
+        DivideBySheep.solve(Level.load(data)).display();
     });
 
-    textFont("mono_space");
+    textFont("monospace");
     noLoop();
 
     select("#world-0-button").mousePressed(() => createLevelSelectButtons(0));
