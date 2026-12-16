@@ -58,7 +58,7 @@
         null,
         {
             "type": "BOUNCE_BLOCK_ISLAND",
-            "walls": { "LEFT": null, "RIGHT": null, "UP": null, "DOWN": "LASER_WALL" },
+            "walls": { "LEFT": null, "RIGHT": null, "UP": null, "DOWN": null },
             "arrows": [ "RIGHT" ],
             "entities": { }
         },
