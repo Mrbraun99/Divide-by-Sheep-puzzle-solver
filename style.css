@@ -1,10 +1,15 @@
 :root {
+    --ui-color: #143252;
     --level-select-button-width: 50px;
     --level-select-button-height: 50px;
 }
 
 canvas {
     display: block;
+}
+
+#canvas-container canvas {
+    border-radius: 12px;
 }
 
 * {
@@ -66,16 +71,18 @@ html {
 }
 
 .dropdown-button {
-    border: 2px solid #04466D;
+    font-family: Arial, sans-serif;
+    border: 2px solid var(--ui-color);
     background-color: lightgray;
     padding: 10px 24px;
     cursor: pointer;
-    color: #04466D;
+    color: var(--ui-color);
+    border-radius: 5px;
     font-size: 20px;
 }
 
 .dropdown:hover .dropdown-button {
-    background-color: #04466D;
+    background-color: var(--ui-color);
     color: white;
 }
 
@@ -87,17 +94,19 @@ html {
 }
 
 #dropdown-content button {
-    border: 2px solid #04466D;
+    font-family: Arial, sans-serif;
+    border: 2px solid var(--ui-color);
     background-color: lightgray;
     padding: 10px 24px;
     cursor: pointer;
-    color: #04466D;
+    color: var(--ui-color);
+    border-radius: 5px;
     font-size: 20px;
     margin: 2px;
 }
 
 #dropdown-content button:hover {
-    background-color: #04466D;
+    background-color: var(--ui-color);
     color: white;
 }
 
